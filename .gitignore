@@ -256,9 +256,9 @@ dist/
 .ipynb_checkpoints/
 
 # Local Environment Secrets (CRITICAL)
-.env
-.env.*
-!.env.example
+config/.env
+config/.env.*
+!config/.env.example
 
 # Local OS Specific Clutter
 .DS_Store
@@ -273,4 +273,13 @@ GEMINI.md
 # Testing Files
 DMP.txt
 MathAnswers.txt
-MathQuestions.txt
+MathQuestions.txt\n# Local Config files\n.esm-tracker-config
+
+# Summaries
+MASTER_PLAN.md
+CHANGELOG_SUMMARY.txt
+
+# database stuff
+.data
+data
+data/

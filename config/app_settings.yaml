@@ -1,0 +1,19 @@
+# General Application Settings
+# This file stores constants and configuration that control application behavior.
+# It is separated from Python code to allow easy modification by administrators
+# without needing to change source code or rebuild containers.
+
+validation:
+  # List of keywords used to filter out AI models that are not designed for text generation
+  # (e.g., audio models, embedding models, old legacy models).
+  invalid_model_keywords:
+    - transcribe
+    - search
+    - audio
+    - realtime
+    - vision
+    - instruct
+    - babbage
+    - davinci
+  # The exact string sent to an LLM provider to test if an API key works.
+  success_check_prompt: "Respond with a valid JSON object where success is true."

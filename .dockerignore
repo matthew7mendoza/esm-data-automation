@@ -1,0 +1,42 @@
+# Version control
+.git
+.github
+.gitignore
+
+# Python caches
+__pycache__
+*.pyc
+*.pyo
+*.egg-info
+.mypy_cache
+.ruff_cache
+
+# Virtual environments
+.venv
+venv
+env
+
+# IDE / editor
+.vscode
+.idea
+*.swp
+*.swo
+
+# Gemini / AI tooling
+.gemini
+.geminirc
+
+# Build artifacts
+dist
+build
+spear_esm_data_automation.egg-info
+
+# Docker / Podman
+Dockerfile
+docker-compose.yaml
+run_podman.sh
+run_app.sh
+
+# Docs
+README.md
+LICENSE

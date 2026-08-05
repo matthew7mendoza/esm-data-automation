@@ -24,39 +24,42 @@ dependencies = [
     "asyncpg",
     "python-dotenv",
     "click>=8.2",
-    "fremor",
     "python-docx",
-    "httpx2"
+    "httpx2",
+    "filelock"
 ]
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["backend*", "frontend*", "shared*"]
+include = ["src*"]
 
 [project.optional-dependencies]
 dev = [
     "mypy",
-    "pytest",
     "ruff"
 ]
 
 [tool.mypy]
 python_version = "3.12"
 plugins = ["pydantic.mypy"]
+mypy_path = ["cli/src"]
 strict = true
-
-ignore_missing_imports = true
-
-warn_return_any = true
+explicit_package_bases = true
 warn_unused_configs = true
+disallow_any_generics = true
+disallow_subclassing_any = true
+disallow_untyped_calls = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_return_any = true
+no_implicit_reexport = true
+strict_equality = true
+extra_checks = true
 
-[tool.pytest.ini_options]
-minversion = "7.0"
-addopts = "-ra -q"
-testpaths = [
-    "backend",
-    "frontend"
-]
 
 [tool.ruff]
 line-length = 88
@@ -74,14 +77,20 @@ select = [
     "RET",  
     "TID",  
     "RUF",  
-    
     "N",
     "C90",
     "ERA",
     "ARG",
     "PLC",
     "PLW",
+    "ANN",
+    "TCH",
+    "PYI",
 ]
+
+[tool.ruff.lint.flake8-annotations]
+allow-star-arg-any = false
+suppress-none-returning = false
 
 [tool.ruff.lint.flake8-bugbear]
 extend-immutable-calls = [
@@ -97,7 +106,7 @@ extend-immutable-calls = [
 
 
 [tool.ruff.lint.mccabe]
-max-complexity = 5
+max-complexity = 15
 
 
 [tool.ruff.format]
@@ -108,3 +117,10 @@ indent-style = "space"
 skip-magic-trailing-comma = false
 
 line-ending = "auto"
+
+[[tool.mypy.overrides]]
+module = [
+    "yaml",
+    "pandas"
+]
+ignore_missing_imports = true
