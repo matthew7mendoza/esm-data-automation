@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  backend:
+    build: .
+    container_name: esm_backend
+    command: uvicorn src.esm_automator.api.routes:app --host 0.0.0.0 --port 8000
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config
+    ports:
+      - "8000:8000"
+    environment:
+      - ESM_DATA_DIR=data
+      - ESM_CONFIG_DIR=config
+
+  frontend:
+    build: .
+    container_name: esm_frontend
+    command: streamlit run src/esm_automator/ui/app.py --server.address=0.0.0.0
+    ports:
+      - "8501:8501"
+    depends_on:
+      - backend
+    environment:
+      - ESM_BACKEND_URL=http://backend:8000

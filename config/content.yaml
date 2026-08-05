@@ -1,0 +1,27 @@
+
+# UI Content Configuration
+# This file stores long-form text used throughout the application's user interface.
+# Separating UI copy from Python code allows for easier text updates and typo fixes.
+
+# NOTE ON UI LABELS:
+# Short text snippets, button labels (like "Save Settings" or "Upload Files"), 
+# and navigation tab names are kept directly in the Python UI files.
+# You can find them here:
+# - Sidebar & Navigation: src/esm_automator/ui/components/sidebar.py
+# - Settings Page Inputs: src/esm_automator/ui/views/settings.py
+# - Overview Page Buttons: src/esm_automator/ui/views/overview.py
+
+overview:
+  main_title: "Overview"
+  main_description: >
+    The purpose of this application is to help automate compliance documents using LLMs. A DMP (or DMSP, Data Management and Sharing Plan) describes what data will be acquired or generated as part of a research project, how the data will be managed, described, analyzed, and stored, and what mechanisms will be used at the end of your project to share and preserve the data. One of the key advantages to writing a DMP is that it helps you think concretely about your process, identify potential weaknesses in your plans, and provide a record of what you intend to do. To use the tool, select a template you wish to generate, or create your own. Next, upload any files containing context the AI can use to answer questions for you. Once this is complete, review the document, add any missing information yourself, and you are finished. NOTE: It is your responsibility to thoroughly review the document(s) before uploading. More features in the future. If any questions, please contact matthew7mendoza@gmail.com or jake.zappala@noaa.gov.
+
+
+  batch_workflow:
+    title: "Generate Document"
+    description: >
+      Upload existing datasets, metadata, publications, or any relevant context to generate compliance forms.
+
+settings:
+  active_execution_target_desc: "Add your own API key and use it to generate documents."
+  custom_templates_desc: "Upload a document containing the questions you want to extract and save as a custom template."

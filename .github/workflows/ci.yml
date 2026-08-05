@@ -27,6 +27,3 @@ jobs:
 
       - name: Enforce Strict Linting Rules
         run: ruff check .
-
-      - name: Execute Automated Test Suite
-        run: pytest

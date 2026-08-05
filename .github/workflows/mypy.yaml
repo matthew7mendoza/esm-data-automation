@@ -22,4 +22,4 @@ jobs:
         
     - name: Run mypy
       run: |
-        mypy backend/ frontend/
+        mypy src/ tests/ cli/

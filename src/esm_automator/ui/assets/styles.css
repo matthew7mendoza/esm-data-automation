@@ -1,0 +1,258 @@
+div.stMarkdown p,
+div.stMarkdown li {
+    line-height: 1.65 !important;
+    font-size: 0.95rem !important;
+    color: #374151 !important;
+}
+
+div.stMarkdown {
+    max-width: 800px !important;
+}
+
+div.stMarkdown h1,
+div.stMarkdown h2,
+div.stMarkdown h3,
+div.stMarkdown h4 {
+    margin-top: 1.75rem !important;
+    margin-bottom: 0.85rem !important;
+    font-weight: 600 !important;
+    color: #111827 !important;
+}
+
+.st-key-page_overview button,
+div[class*="st-key-template_page_"] button {
+    width: 100% !important;
+    border: none !important;
+    text-align: left !important;
+    justify-content: flex-start !important;
+    font-weight: 500 !important;
+    transition: all 0.2s ease !important;
+    margin: 2px 0 !important;
+    height: auto !important;
+    padding: 8px 12px !important;
+    box-shadow: none !important;
+    border-radius: 6px !important;
+}
+
+/* Inactive Sidebar Navigation Items */
+.st-key-page_overview button[data-testid="baseButton-secondary"],
+div[class*="st-key-template_page_"] button[data-testid="baseButton-secondary"] {
+    background-color: transparent !important;
+    color: #4b5563 !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+.st-key-page_overview button[data-testid="baseButton-secondary"]:hover,
+div[class*="st-key-template_page_"]
+button[data-testid="baseButton-secondary"]:hover {
+    background-color: #f3f4f6 !important;
+    color: #1f2937 !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.st-key-page_overview button[data-testid="baseButton-primary"],
+div[class*="st-key-template_page_"] button[data-testid="baseButton-primary"] {
+    background-color: #eff6ff !important;
+    color: #2563eb !important;
+    border: none !important;
+    border-left: 4px solid #2563eb !important;
+    border-radius: 0 6px 6px 0 !important;
+    padding-left: 8px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+}
+
+
+/* Form Width Alignment Constraints */
+div[data-testid="stFileUploader"],
+div[data-testid="stTextInput"],
+div[data-testid="stForm"],
+div[data-testid="stMain"] div[data-testid="stSelectbox"],
+div[data-testid="stMain"] div[data-testid="stSlider"],
+div[data-testid="stMain"] div[data-testid="stRadio"],
+div[data-testid="stMain"] div.stButton button,
+div[data-testid="stMain"] div.stDownloadButton button {
+    max-width: 800px !important;
+}
+
+div[data-baseweb="tab-list"] {
+    background-color: #f3f4f6 !important;
+    padding: 4px !important;
+    border-radius: 8px !important;
+    border-bottom: none !important;
+    gap: 4px !important;
+    display: inline-flex !important;
+    width: 100% !important;
+    max-width: 800px !important;
+}
+div[data-baseweb="tab-list"] button {
+    background-color: transparent !important;
+    border: none !important;
+    border-radius: 6px !important;
+    color: #4b5563 !important;
+    padding: 8px 16px !important;
+    font-weight: 500 !important;
+    transition: all 0.2s ease !important;
+    flex: 1 1 0% !important;
+    text-align: center !important;
+}
+div[data-baseweb="tab-list"] button:hover {
+    color: #1f2937 !important;
+    background-color: rgba(255, 255, 255, 0.5) !important;
+}
+div[data-baseweb="tab-list"] button[aria-selected="true"] {
+    background-color: white !important;
+    color: #2563eb !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+    font-weight: 600 !important;
+    border-bottom: none !important;
+}
+div[data-baseweb="tab-highlight"] {
+    display: none !important;
+}
+
+/* Streamlit Default Deploy Button Styling (Solid Blue Button) */
+[data-testid="stHeaderDeployButton"] button,
+[data-testid="stHeaderDeployButton"] a {
+    background-color: #2563eb !important;
+    color: white !important;
+    border: 1px solid #2563eb !important;
+    border-radius: 6px !important;
+    padding: 6px 14px !important;
+    font-weight: 600 !important;
+    font-size: 0.85rem !important;
+    text-decoration: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all 0.2s ease !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+    height: 32px !important;
+    margin-right: 8px !important;
+}
+[data-testid="stHeaderDeployButton"] button:hover,
+[data-testid="stHeaderDeployButton"] a:hover {
+    background-color: #1d4ed8 !important;
+    border-color: #1d4ed8 !important;
+    color: white !important;
+    box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2),
+        0 2px 4px -1px rgba(37, 99, 235, 0.1) !important;
+}
+
+div[data-testid="stSidebar"] h2,
+div[data-testid="stSidebar"] h3,
+div[data-testid="stSidebar"] h4,
+div[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+div[data-testid="stSidebar"] .stCaptionContainer {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    margin-left: 0 !important;
+}
+div[data-testid="stSidebar"] div[data-testid="stButton"],
+div[data-testid="stSidebar"] div[data-testid="stSelectbox"] {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+}
+
+/* Prefilled Answer Text Area Gray Undertone */
+div[class*="st-key-answer_prefilled"] textarea {
+    background-color: #f9fafb !important;
+    color: #1f2937 !important;
+}
+
+/* Sidebar Section Headers */
+.sidebar-header {
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.05em !important;
+    color: #6b7280 !important;
+    text-transform: uppercase !important;
+    margin-bottom: 0.5rem !important;
+    padding-left: 12px !important;
+}
+
+.sidebar-header.mt-2 {
+    margin-top: 2rem !important;
+}
+
+/* 
+  Overview Page Styles
+  These styles are primarily used in ui/views/overview.py to style the 
+  landing page dashboard and introductory headers.
+*/
+
+/* Container for the main header section on the overview page */
+.overview-header-container {
+    margin-top: 2rem;
+    margin-bottom: 3rem;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* The large primary title (e.g. "ESM Form Automation") */
+.overview-main-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #2563eb;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* The subtitle description paragraph below the main title */
+.overview-main-description {
+    font-size: 1.25rem;
+    color: #475569;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* 
+  Card Component Styles
+  Used to render the feature/informational cards on the overview page.
+*/
+
+/* The outer container for each informational card */
+.overview-card {
+    background: linear-gradient(to right bottom, #ffffff, #f8fafc);
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 24px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* The bold title inside an informational card */
+.overview-card-title {
+    margin-top: 0;
+    color: #0f172a;
+    font-weight: 700;
+    margin-bottom: 12px;
+    font-size: 1.5rem;
+}
+
+/* The body text inside an informational card */
+.overview-card-desc {
+    color: #475569;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+.overview-divider {
+    margin-top: 3rem;
+    margin-bottom: 3rem;
+    border-color: #e2e8f0;
+}
+
+/* Vertical Spacing Utilities */
+.spacer-32 {
+    margin-top: 32px !important;
+}
+
+.spacer-28 {
+    margin-top: 28px !important;
+}

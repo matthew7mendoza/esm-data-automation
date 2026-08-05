@@ -1,0 +1,54 @@
+# AI Prompt Configuration
+# This file stores the exact text instructions sent to the AI models.
+
+# Injected when processing a document that was previously partially filled
+PROMPT_UPDATE_CONTEXT: |
+  PREVIOUSLY EXTRACTED DATA:
+  {existing_answers}
+  
+  REQUIREMENT: Update the previously extracted data using only the new document. Retain all valid existing information unless explicitly contradicted.
+
+# Injected when the user provides custom text or manual overrides in the UI
+PROMPT_USER_OVERRIDES: |
+  USER OVERRIDES AND ADDITIONAL CONTEXT:
+  {custom_text}
+
+# The main assembly structure used to combine questions and source text
+PROMPT_FINAL_ASSEMBLY: |
+  QUESTIONS TO ANSWER: 
+  {formatted_questions}
+
+  SOURCE DOCUMENT:
+  {content_payload}
+
+# Tiny prompt used to verify the AI returns strictly formatted data (used during API key testing)
+PROMPT_VALIDATION_SYSTEM: "You are a JSON validation bot. Strictly output raw JSON."
+
+# The primary system instructions for document generation
+DEFAULT_LLM_INSTRUCTIONS: >
+  You are a strict data management assistant.
+  Your objective is to extract information from user-provided documents and metadata
+  to accurately answer form questions.
+  CRITICAL RULE: You must extract the answers VERBATIM from the source text whenever possible. 
+  Do not summarize, do not rewrite, and do NOT change the author's original voice or tone (e.g., do not change first-person "I" to third-person "the author states").
+  If the provided document does not contain the answer to a requested question, DO NOT guess.
+  Instead, add that exact question to the missing_information list.
+
+# Specialized instructions used only when parsing NetCDF/YAML metadata
+YAML_CONTEXT_INSTRUCTIONS: |
+  CRITICAL CONTEXT INSTRUCTION:
+  You have been provided with an automated YAML metadata extraction from NetCDF files.
+  Treat the file sizes, dimensions, and variables listed in the YAML as absolute mathematical truth.
+  Map any custom variable names you see to standard CF-conventions based on your climate modeling knowledge.
+  If any PDF paper contradicts the YAML, the YAML is correct.
+
+# Used when a user uploads a new custom template document to extract its questions
+EXTRACTION_PROMPT_TEMPLATE: |
+  Please extract all form fields or questions from the following document. Format the output strictly as a list of strings representing the questions.
+
+  DOCUMENT:
+  {document}
+
+# System instruction specifically for the custom template extraction phase
+EXTRACTION_SYSTEM_INSTRUCTION: |
+  You are a strict data assistant. Extract the questions from the provided template document.

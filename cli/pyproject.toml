@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "esm-tracker"
-version = "2.0.0"
+version = "2.0.2"
 description = "A lightweight CLI tool for extracting metadata from NetCDF and Zarr files."
 authors = [{name = "Matthew Mendoza", email = "matthew.mendoza@noaa.gov"}]
 dependencies = [

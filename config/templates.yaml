@@ -1,0 +1,146 @@
+# Document Templates Configuration
+# This file stores the structure of all default forms that users can generate.
+
+# How to add a new template:
+# ----------------------------------
+# Add a new block under DOCUMENT_TEMPLATES.
+# - 'question' specifies a field the AI must answer based on uploaded documents.
+# - 'section' acts as a header to organize the final generated document.
+# - 'default_answer' pre-fills the answer (the AI will not overwrite this).
+
+DOCUMENT_TEMPLATES:
+  DMP:
+    description: |
+      Populates the OAR Data Management Plan Template v1 for NOAA GFDL. 
+      Extracts metadata, NetCDF dimensions, CF-standard variables, and methodologies from uploaded files to answer required fields for federal data archiving and accessibility compliance.
+    questions:
+      - { question: "Sub organization (if applicable):", default_answer: "N/A" }
+      - { question: "Data Management Plan (DMP) Title:" }
+      - { question: "Active or Closed:", default_answer: "Active" }
+      - { question: "Last update:" }
+      - { question: "Does this DMP sit under a higher level DMP (*Master DMP)?:", default_answer: "Yes" }
+      - { question: "Name of higher-level DMP (if applicable):", default_answer: "OAR_GFDL_DMP_Public_Core_0726" }
+      - { question: "Type of DMP:" }
+      - { question: "Discrete dataset(s):", default_answer: "N/A" }
+      - { question: "Data Assets:" }
+      - { question: "Is a publication or article associated with this DMP? If yes, name of publication and article:" }
+      - { section: "1. General Description of Data to be Managed:" }
+      - { question: "1.1. Name of the Data, data collection Project, or data-producing Program (Title):" }
+      - { question: "1.2. Project purpose and summary description of the data:" }
+      - { question: "1.2.1. List the name of each dataset included in this DMP (higher level and sub-level DMPs do not need to be included) or the name of the collection of data sets:" }
+      - { question: "1.2.2. DOI (if applicable) for each dataset:" }
+      - { question: "1.3. Is this a one-time data collection, or an ongoing series of measurements:" }
+      - { question: "Expected total time frame for data collection:" }
+      - { question: "1.3.1. What is the data submission timeframe for ongoing series (Annually, Monthly, Weekly, Twice a Week, etc.)?:" }
+      - { question: "1.4. Actual or planned temporal coverage of the data:" }
+      - { question: "1.5. Actual or planned geographic coverage of the data:" }
+      - { question: "1.6. Type(s) of data:", context: "*Entry for each type\n(e.g., digital numeric data, imagery, photographs, video, audio, database, tabular data, emulator data, etc.)" }
+      - { question: "1.7 Approximate data volume:" }
+      - { question: "1.8. Data collection method(s):", context: "(e.g., satellite, airplane, unmanned aerial system, radar, weather station, moored buoy, research vessel, autonomous underwater vehicle, animal tagging, manual surveys, enforcement activities, numerical model, etc.)" }
+      - { question: "1.8.1. Collection platform, if known:", default_answer: "GFDL, GAEA and other clusters." }
+      - { question: "1.9. If data are from a NOAA Observing System of Record, indicate name of system:" }
+      - { question: "1.9.1. If data are from another observing system, please specify:" }
+      - { section: "2. Point of Contact for this Data Management Plan (author or maintainer)", context: "TIP: This would be the project PI or someone else from the corresponding project or division. If there are inquiries, this person will be contacted." }
+      - { question: "2.1. Name:", default_answer: "Aparna Radhakrishnan" }
+      - { question: "2.2. Title:", default_answer: "Lead, Data Science Group" }
+      - { question: "2.3. Affiliation or facility:", default_answer: "Princeton University CIMES/NOAA GFDL" }
+      - { question: "2.4. E-mail address:", default_answer: "gfdl.climate.model.info@noaa.gov" }
+      - { question: "2.5. Phone number:", default_answer: "N/A" }
+      - { question: "2.6. Name:", default_answer: "Jake Zappala" }
+      - { question: "2.7. Title:", default_answer: "Scientific Programmer, Data Science Group" }
+      - { question: "2.8. Affiliation or facility:", default_answer: "NOAA GFDL/SAIC" }
+      - { question: "2.9. E-mail address:", default_answer: "gfdl.climate.model.info@noaa.gov" }
+      - { question: "2.10. Phone number:", default_answer: "N/A" }
+      - { section: "3. Responsible Party for Data Management:", context: "TIP: SAME AS POINT OF CONTACT FOR GFDL\nProgram Managers, or their designee, shall be responsible for ensuring the proper management of the data produced by their Program. Please indicate the responsible party below." }
+      - { question: "3.1. Position Title:", default_answer: "Scientific Programmer, Data Science Group" }
+      - { question: "3.2. Name of current position holder:", default_answer: "Jake Zappala" }
+      - { question: "3.3. Email of current position holder:", default_answer: "gfdl.climate.model.info@noaa.gov" }
+      - { section: "4. Resources:", context: "TIP: INCLUDE PERSONNEL AND $ RESOURCES AS YOU SEE FIT\nPrograms must identify resources within their own budget for managing the data they produce." }
+      - { question: "4.1. Have resources for management of these data been identified?:", default_answer: "Yes." }
+      - { question: "4.4. What is the approximate percentage of the overall project budget for this data devoted to data management to ensure compliance with data management requirements?:", context: "(specify percentage or \"unknown\")", default_answer: "Unknown." }
+      - { section: "5. Data Lineage and Quality:", context: "NOAA has issued Information Quality Guidelines for ensuring and maximizing the quality, objectivity, utility, and integrity of information which it disseminates." }
+      - { question: "5.1. Processing workflow of the data from collection or acquisition to making it publicly Accessible:" }
+      - { question: "5.1.1. If data at different stages of the workflow, or products derived from these data, are subject to a separate data management plan, provide reference to other plan and provide data source details:", default_answer: "N/A" }
+      - { question: "5.2. Quality control procedures employed:", default_answer: "Conducted per project under the respective lead PI's discretion." }
+      - { section: "6. Data Documentation", context: "The Data Documentation Procedure requires that NOAA data be well documented, specifies the use of ISO 19115-2: 2009 and related standards for documentation of new data, and provides links to resources and tools for metadata creation and validation." }
+      - { question: "6.1. Does metadata comply with the Data Documentation requirements?", default_answer: "Yes." }
+      - { question: "6.1.1. If metadata are non-existent or non-compliant, please explain:", default_answer: "N/A" }
+      - { question: "6.2. Name of organization or facility providing metadata hosting:", default_answer: "GFDL" }
+      - { question: "6.2.1. If service is needed for metadata hosting, please indicate:", default_answer: "N/A" }
+      - { question: "6.3. URL of metadata folder or data catalog (DOI), if known:", default_answer: "N/A, please refer to the README of the respective projects." }
+      - { question: "6.4. Process for producing and maintaining metadata:", context: "(describe or provide URL of description)" }
+      - { section: "7. Data Access:", context: "TIP: For GFDL external facing data, Globus, ftp, http. For a subset of internal data shared with collaborators for a short period of time, globus and ftp may be available.\nNAO 212-15 states that access to environmental data may only be restricted when distribution is explicitly limited by law, regulation, policy (such as those applicable to personally identifiable information or protected critical infrastructure information or proprietary trade information) or by security requirements. This restriction would include PII and other sensitive data (export controlled data) and data restricted by contract or other written, binding agreement (permitted to be withheld under the Evidence Act) including commercial data licensed via contract, data obtained from another third party subject to a restrictive license (international partner, CRADA, etc.).The Data Access section of this Handbook contains specific guidance, recommends the use of open-standard, interoperable, non-proprietary web services, defines timeliness, provides information about resources and tools to enable data access." }
+      - { question: "7.1. Do these data comply with the general data access requirements?", default_answer: "Yes." }
+      - { question: "7.2. Intended data access method(s):", context: "(Specify Web Service; API; FTP Bulk Download; GFDL Globus Data Portal; HTTP Bulk Download; Website, web page, or portal; Asynchronous Ordering Service; To Be Determined; Unable to Provide Access; Limited Access Only; or No Access Intended)" }
+      - { question: "7.2.1. Is the data, in part or in whole, restricted to the public?:", default_answer: "Yes, mostly open-access upon QC." }
+      - { question: "7.2.2. If Restricted, To Be Determined, or Unable to Provide Access, please explain:", default_answer: "Not all data assets described in this DMP are GFDL products for public release." }
+      - { question: "7.3. Name of NOAA organization or facility providing data access:", default_answer: "OAR GFDL" }
+      - { question: "7.3.1. If data hosting service (outside NOAA) is needed, please indicate URL of data access service or other methods, if known:" }
+      - { question: "7.3.2. URL(s) of data access service, if known:" }
+      - { question: "7.4. Tentative dissemination date by which data will be made publicly available per timeliness Requirement:" }
+      - { section: "8. Data Preservation and Protection:", context: "TIP: Work with Data steward to identify the location and fill out this section based on the DMP and data volume requirements.\nThe NOAA Procedure for Scientific Records Appraisal and Archive Approval¹⁴ describes how to identify, appraise and decide what scientific records are to be preserved in a NOAA archive." }
+      - { question: "8.1. What is the actual or planned long term data archive location:", context: "(Specify NCEI facility, or other specific archive, To Be Determined, Unable to Archive, or No Archiving Intended)" }
+      - { question: "8.1.1. If data preservation is to be provided by a data repository other than NOAA NCEI, please explain:", context: "(e.g., data out-of-scope for NCEI, appraisal failed, preferred community of practice, cost considerations, technical considerations, etc.)" }
+      - { question: "8.1.2. If To Be Determined, Unable to Archive or No Archiving Intended, please clarify that selection:" }
+      - { question: "8.2. Data storage facility prior to being sent to an archive facility (if any):", default_answer: "GFDL Archive, on tape." }
+      - { question: "8.3. Approximate delay between data collection and submission to an archive facility:", default_answer: "To be determined, depending on the lead PI." }
+      - { question: "8.4. How will the data be protected from accidental or malicious modification or deletion prior to receipt by the archive?", context: "Discuss data back-up, disaster recovery/contingency planning, and off-site data storage relevant to the data collection.", default_answer: "Documentation of original data sources in archive." }
+      - { section: "9. Additional Line Office or Staff Office Questions:", context: "Line and Staff Offices may extend this template by inserting additional questions in this section." }
+      - { section: "Approval:" }
+      - { question: "Name:" }
+      - { question: "Title:" }
+      - { question: "Signature:" }
+      - { question: "Date:" }
+      - { section: "Discrete Data Information" }
+      - { question: "Title:" }
+      - { question: "Volume:" }
+      - { question: "Type:" }
+      - { question: "Ongoing:" }
+      - { question: "Time Frame:" }
+      - { question: "Geography for data collection:" }
+      - { question: "DOI (if applicable):" }
+
+  README:
+    description: |
+      Generate a comprehensive 'first pass' README document for your dataset.
+      This tool uses AI to automatically extract metadata, variables, and methodologies 
+      from your uploaded publications and NetCDF files.
+
+      A completed README can be published alongside your dataset or submitted to 
+      acquire a dataset DOI. Please review all AI-generated fields for accuracy.
+    questions:
+      - { section: "GENERAL INFORMATION" }
+      - { question: "1. Title of Dataset:" }
+      - { question: "2. Creators/Author list Information (author list on paper? Different order?)" }
+      - { question: "2.A. Principal Investigator Contact Information (Name, Institution, Address, Email):" }
+      - { question: "2.B. Co-authors (Name, Institution, Address, Email):" }
+      - { question: "External user inquiries need to be directed to:" }
+      - { question: "3. Date of data collection (single date, range, approximate date):" }
+      - { question: "4. Geographic location of data collection:" }
+      - { question: "5. Information about funding sources that supported the collection of the data:" }
+      - { section: "SHARING/ACCESS INFORMATION" }
+      - { question: "1. Licenses/restrictions placed on the data:" }
+      - { question: "2. Links to publications that were used as references, or that cite or use the data:" }
+      - { question: "3. Links to other publicly accessible locations of the data:" }
+      - { question: "4. Links/relationships to ancillary data sets:" }
+      - { question: "5. Was data derived from another source?" }
+      - { question: "6. Recommended citation for this dataset:" }
+      - { section: "DATA & FILE OVERVIEW" }
+      - { question: "1. File List:" }
+      - { question: "2. Relationship between files, if important:" }
+      - { question: "3. Additional related data collected that was not included in the current data package:" }
+      - { question: "4. Are there multiple versions of the dataset?" }
+      - { section: "METHODOLOGICAL INFORMATION" }
+      - { question: "1. Description of methods used for collection/generation of data:" }
+      - { question: "2. Methods for processing the data:" }
+      - { question: "3. Instrument- or software-specific information needed to interpret the data:" }
+      - { question: "4. Standards and calibration information, if appropriate:" }
+      - { question: "5. Environmental/experimental conditions:" }
+      - { question: "6. Describe any quality-assurance procedures performed on the data:" }
+      - { question: "7. People involved with sample collection, processing, analysis and/or submission:" }
+      - { section: "DATA-SPECIFIC INFORMATION FOR: NetCDF files" }
+      - { question: "Number of variables:" }
+      - { question: "Number of cases/rows:" }
+      - { question: "Variable List:" }
+      - { question: "Missing data codes:" }
+      - { question: "Specialized formats or other abbreviations used:" }
