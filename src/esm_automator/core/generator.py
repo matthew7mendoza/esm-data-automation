@@ -175,15 +175,14 @@ class PromptAssembler:
         target_questions: Sequence[TemplateQuestionConfig], content_payload: str
     ) -> tuple[str, list[str], list[str], dict[str, str]]:
         questions_df = pd.DataFrame([q.model_dump() for q in target_questions])
-        valid_mask = questions_df["question"].astype(bool) | questions_df[
-            "section"
-        ].astype(bool)
+        questions_df["is_section"] = questions_df["section"].fillna("").ne("")
+        has_question = questions_df["question"].fillna("").ne("")
+        valid_mask = has_question | questions_df["is_section"]
         questions_df = questions_df[valid_mask].copy()
 
         if questions_df.empty:
             return "", [], [], {}
 
-        questions_df["is_section"] = questions_df["section"].astype(bool)
         questions_df["text"] = np.where(
             questions_df["is_section"],
             questions_df["section"].astype(str),
